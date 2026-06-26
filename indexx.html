@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Student Shopping Assistant</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    background:#f4f7fb;
+}
+
+/* HEADER */
+
+header{
+    background:#0077ff;
+    color:white;
+    text-align:center;
+    padding:20px;
+    font-size:32px;
+    font-weight:bold;
+}
+
+/* CONTAINER */
+
+.container{
+    width:90%;
+    margin:auto;
+    margin-top:20px;
+}
+
+/* SEARCH */
+
+.search-box{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    margin-bottom:15px;
+    font-size:16px;
+}
+
+/* BUTTONS */
+
+.filters{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:20px;
+}
+
+.filters button,
+.btn{
+    padding:10px 20px;
+    border:none;
+    border-radius:10px;
+    background:#0077ff;
+    color:white;
+    cursor:pointer;
+    font-size:15px;
+}
+
+.filters button:hover,
+.btn:hover{
+    background:#0056c7;
+}
+
+/* PRODUCT GRID */
+
+.products{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:15px;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.03);
+}
+
+.card img{
+    width:100%;
+    height:180px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.card h3{
+    margin-top:10px;
+}
+
+.price{
+    color:green;
+    font-size:22px;
+    margin:10px 0;
+}
+
+/* GREEN BUTTON */
+
+.green-btn{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    background:green;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+    font-size:16px;
+}
+
+.green-btn:hover{
+    background:darkgreen;
+}
+
+/* RED BUTTON */
+
+.red-btn{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    background:red;
+    color:white;
+    cursor:pointer;
+    margin-top:10px;
+    font-size:16px;
+}
+
+.red-btn:hover{
+    background:darkred;
+}
+
+/* CART */
+
+.cart{
+    margin-top:30px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0px 4px 10px rgba(0,0,0,0.1);
+}
+
+.cart h2{
+    margin-bottom:15px;
+}
+
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+}
+
+.total{
+    margin-top:15px;
+    font-size:24px;
+    color:#0077ff;
+    font-weight:bold;
+}
+
+/* DARK MODE */
+
+.dark{
+    background:#121212;
+    color:white;
+}
+
+.dark .card,
+.dark .cart{
+    background:#1f1f1f;
+    color:white;
+}
+
+.dark .search-box{
+    background:#2c2c2c;
+    color:white;
+    border:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px){
+
+header{
+    font-size:24px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+Smart Student Shopping Assistant
+</header>
+
+<div class="container">
+
+<!-- SEARCH -->
+
+<input
+type="text"
+id="search"
+class="search-box"
+placeholder="Search Product..."
+onkeyup="searchProduct()"
+>
+
+<!-- BUDGET -->
+
+<input
+type="number"
+id="budget"
+class="search-box"
+placeholder="Enter Your Budget"
+>
+
+<button class="btn"
+onclick="suggestProduct()">
+Suggest Product
+</button>
+
+<br><br>
+
+<!-- FILTERS -->
+
+<div class="filters">
+
+<button onclick="showAll()">All</button>
+
+<button onclick="filterProducts('mobile')">
+Mobiles
+</button>
+
+<button onclick="filterProducts('laptop')">
+Laptops
+</button>
+
+<button onclick="filterProducts('watch')">
+Watches
+</button>
+
+<button onclick="toggleDarkMode()">
+Dark Mode
+</button>
+
+</div>
+
+<!-- PRODUCTS -->
+
+<div class="products">
+
+<!-- MOBILE -->
+
+<div class="card mobile">
+
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9">
+
+<h3>Mobile Phone</h3>
+
+<p class="price">₹12,000</p>
+
+<button
+class="green-btn"
+onclick="addToCart('Mobile Phone',12000)">
+Add To Cart
+</button>
+
+<button
+class="red-btn"
+onclick="removeItem(12000,this)">
+Remove
+</button>
+
+</div>
+
+<!-- LAPTOP -->
+
+<div class="card laptop">
+
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853">
+
+<h3>Laptop</h3>
+
+<p class="price">₹45,000</p>
+
+<button
+class="green-btn"
+onclick="addToCart('Laptop',45000)">
+Add To Cart
+</button>
+
+<button
+class="red-btn"
+onclick="removeItem(45000,this)">
+Remove
+</button>
+
+</div>
+
+<!-- WATCH -->
+
+<div class="card watch">
+
+<img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+
+<h3>Smart Watch</h3>
+
+<p class="price">₹2,500</p>
+
+<button
+class="green-btn"
+onclick="addToCart('Smart Watch',2500)">
+Add To Cart
+</button>
+
+<button
+class="red-btn"
+onclick="removeItem(2500,this)">
+Remove
+</button>
+
+</div>
+
+<!-- HEADPHONES -->
+
+<div class="card mobile">
+
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e">
+
+<h3>Headphones</h3>
+
+<p class="price">₹1,500</p>
+
+<button
+class="green-btn"
+onclick="addToCart('Headphones',1500)">
+Add To Cart
+</button>
+
+<button
+class="red-btn"
+onclick="removeItem(1500,this)">
+Remove
+</button>
+
+</div>
+
+</div>
+
+<!-- CART -->
+
+<div class="cart">
+
+<h2>🛒 Cart</h2>
+
+<div id="cartItems"></div>
+
+<div
+class="total"
+id="totalPrice">
+Total: ₹0
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* SEARCH */
+
+function searchProduct(){
+
+    let input =
+    document.getElementById("search")
+    .value.toLowerCase();
+
+    let cards =
+    document.querySelectorAll(".card");
+
+    cards.forEach(card=>{
+
+        let text =
+        card.innerText.toLowerCase();
+
+        if(text.includes(input)){
+            card.style.display="block";
+        }
+        else{
+            card.style.display="none";
+        }
+
+    });
+
+}
+
+/* FILTER */
+
+function filterProducts(category){
+
+    let cards =
+    document.querySelectorAll(".card");
+
+    cards.forEach(card=>{
+
+        if(card.classList.contains(category)){
+            card.style.display="block";
+        }
+        else{
+            card.style.display="none";
+        }
+
+    });
+
+}
+
+/* SHOW ALL */
+
+function showAll(){
+
+    let cards =
+    document.querySelectorAll(".card");
+
+    cards.forEach(card=>{
+        card.style.display="block";
+    });
+
+}
+
+/* CART */
+
+let total = 0;
+
+function addToCart(name,price){
+
+    let cartItems =
+    document.getElementById("cartItems");
+
+    let item =
+    document.createElement("div");
+
+    item.classList.add("cart-item");
+
+    item.innerHTML = `
+        <span>${name}</span>
+        <span>₹${price}</span>
+    `;
+
+    cartItems.appendChild(item);
+
+    total += price;
+
+    document.getElementById("totalPrice")
+    .innerHTML =
+    "Total: ₹" + total;
+
+}
+
+/* REMOVE ITEM */
+
+function removeItem(price,element){
+
+    total -= price;
+
+    if(total < 0){
+        total = 0;
+    }
+
+    document.getElementById("totalPrice")
+    .innerHTML =
+    "Total: ₹" + total;
+
+    element.parentElement.remove();
+
+}
+
+/* DARK MODE */
+
+function toggleDarkMode(){
+
+    document.body.classList.toggle("dark");
+
+}
+
+/* PRODUCT SUGGESTION */
+
+function suggestProduct(){
+
+    let budget =
+    document.getElementById("budget").value;
+
+    if(budget < 20000){
+
+        alert(
+        "Recommended: Mobile Phone + Headphones"
+        );
+
+    }
+
+    else if(budget < 50000){
+
+        alert(
+        "Recommended: Laptop + Smart Watch"
+        );
+
+    }
+
+    else{
+
+        alert(
+        "Recommended: All Products"
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
